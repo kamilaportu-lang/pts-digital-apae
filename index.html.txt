@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PTS Digital - APAE Feira de Santana</title>
+
+  <?!= HtmlService.createHtmlOutputFromFile("css").getContent(); ?>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- =======================================
+         MENU LATERAL
+    ======================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logoIcon">
+                🩺
+            </div>
+
+            <div>
+
+                <h2>APAE</h2>
+
+                <span>PTS DIGITAL</span>
+
+            </div>
+
+        </div>
+
+        <nav class="menu">
+
+           <button onclick="abrirModulo('dashboard')" class="menuItem">
+    <span>🏠</span>
+    Dashboard
+</button>
+
+<button onclick="abrirModulo('paciente')" class="menuItem">
+    <span>👤</span>
+    Paciente
+</button>
+
+<button onclick="abrirModulo('momento1')" class="menuItem">
+    <span>1️⃣</span>
+    Momento 1
+</button>
+
+<button onclick="abrirModulo('momento2')" class="menuItem">
+    <span>2️⃣</span>
+    Momento 2
+</button>
+
+<button onclick="abrirModulo('momento3')" class="menuItem">
+    <span>3️⃣</span>
+    Momento 3
+</button>
+
+<button onclick="abrirModulo('momento4')" class="menuItem">
+    <span>4️⃣</span>
+    Momento 4
+</button>
+
+<button onclick="abrirModulo('equipe')" class="menuItem">
+    <span>👥</span>
+    Equipe
+</button>
+
+<button onclick="abrirModulo('objetivos')" class="menuItem">
+    <span>🎯</span>
+    Objetivos
+</button>
+
+<button onclick="abrirModulo('plano')" class="menuItem">
+    <span>📋</span>
+    Plano Terapêutico
+</button>
+
+<button onclick="abrirModulo('monitoramento')" class="menuItem">
+    <span>📈</span>
+    Monitoramento
+</button>
+
+<button onclick="abrirModulo('pdf')" class="menuItem">
+    <span>📄</span>
+    Gerar PDF
+</button>
+        </nav>
+
+        <div class="versaoSistema">
+
+            <strong>PTS Digital</strong><br>
+            Versão 2.0
+
+        </div>
+
+    </aside>
+
+    <!-- =======================================
+         ÁREA PRINCIPAL
+    ======================================== -->
+
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Projeto Terapêutico Singular
+                </h1>
+
+                <small>
+                    Centro Especializado em Reabilitação – APAE Feira de Santana
+                </small>
+
+            </div>
+
+            <div class="headerDireita">
+
+                <div class="statusPTS">
+
+                    🟡 Em elaboração
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =======================================
+             CARD DO PACIENTE
+        ======================================== -->
+
+        <section class="cardPaciente">
+
+            <div class="cardTopo">
+
+                <div>
+
+                    <h2 id="nomePaciente">
+                        Nenhum paciente selecionado
+                    </h2>
+
+                    <small id="codigoPaciente">
+                        Código: ---
+                    </small>
+
+                </div>
+
+                <span id="statusPaciente" class="statusPaciente">
+                    Em elaboração
+                </span>
+
+            </div>
+
+            <div class="gridPaciente">
+
+                <div class="infoPaciente">
+                    <label>Sexo</label>
+                    <span id="sexoPaciente">-</span>
+                </div>
+
+                <div class="infoPaciente">
+                    <label>Nascimento</label>
+                    <span id="nascimentoPaciente">-</span>
+                </div>
+
+                <div class="infoPaciente">
+                    <label>Idade</label>
+                    <span id="idadePaciente">-</span>
+                </div>
+
+                <div class="infoPaciente">
+                    <label>CID</label>
+                    <span id="cidPaciente">-</span>
+                </div>
+
+                <div class="infoPaciente">
+                    <label>Município</label>
+                    <span id="municipioPaciente">-</span>
+                </div>
+
+                <div class="infoPaciente">
+                    <label>Profissional Referência</label>
+                    <span id="profissionalPaciente">-</span>
+                </div>
+
+            </div>
+
+                        <!-- =======================================
+                 PROGRESSO DO PTS
+            ======================================== -->
+
+            <div class="progressoPTS">
+
+                <div class="progressoTopo">
+
+                    <span>Progresso do Projeto Terapêutico</span>
+
+                    <strong id="percentual">0%</strong>
+
+                </div>
+
+                <div class="barraProgresso">
+
+                    <div class="barraInterna" id="barraPTS"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =======================================
+             DASHBOARD
+        ======================================== -->
+
+        <section class="dashboardCards">
+
+            <div class="cardIndicador">
+
+                <div class="iconeCard">
+                    👥
+                </div>
+
+                <div>
+
+                    <span>Total de Pacientes</span>
+
+                    <h2 id="totalPacientes">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="cardIndicador">
+
+                <div class="iconeCard">
+                    📋
+                </div>
+
+                <div>
+
+                    <span>PTS em elaboração</span>
+
+                    <h2 id="ptsAndamento">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="cardIndicador">
+
+                <div class="iconeCard">
+                    ✅
+                </div>
+
+                <div>
+
+                    <span>PTS Finalizados</span>
+
+                    <h2 id="ptsFinalizados">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="cardIndicador">
+
+                <div class="iconeCard">
+                    🔄
+                </div>
+
+                <div>
+
+                    <span>Reavaliações</span>
+
+                    <h2 id="reavaliacoes">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =======================================
+             ÁREA DOS MÓDULOS
+        ======================================== -->
+
+        <section id="conteudo">
+
+            <div class="boasVindas">
+
+                <div class="iconeBoasVindas">
+
+                    🩺
+
+                </div>
+
+                <h2>
+
+                    Bem-vindo ao PTS Digital
+
+                </h2>
+
+                <p>
+
+                    Utilize o menu lateral para acessar os módulos do sistema.
+
+                </p>
+
+                <div class="atalhos">
+
+                    <button onclick="abrirModulo('paciente')">
+
+                        👤 Cadastro do Paciente
+
+                    </button>
+
+                    <button onclick="abrirModulo('momento1')">
+
+                        📋 Iniciar PTS
+
+                    </button>
+
+                    <button onclick="abrirModulo('monitoramento')">
+
+                        📈 Monitoramento
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =======================================
+             RODAPÉ
+        ======================================== -->
+
+        <footer class="rodape">
+
+            <div>
+
+                <strong>PTS Digital</strong>
+
+                <span>
+                    © 2026 APAE Feira de Santana
+                </span>
+
+            </div>
+
+            <div>
+
+                Desenvolvido para o Centro Especializado em Reabilitação
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+    <!-- ==========================================================
+         MODAL DE CARREGAMENTO
+    =========================================================== -->
+
+    <div id="loading" class="loading oculto">
+
+        <div class="loadingBox">
+
+            <div class="spinner"></div>
+
+            <p>Carregando informações...</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================================
+         MENSAGEM (TOAST)
+    =========================================================== -->
+
+    <div id="toast" class="toast oculto">
+
+        <span id="toastMensagem">
+            Operação realizada com sucesso.
+        </span>
+
+    </div>
+
+
+    <!-- ==========================================================
+         MODAL PADRÃO
+    =========================================================== -->
+
+    <div id="modalSistema" class="modal oculto">
+
+        <div class="modalConteudo">
+
+            <div class="modalCabecalho">
+
+                <h2 id="tituloModal">
+
+                    PTS Digital
+
+                </h2>
+
+                <button class="fecharModal"
+                        onclick="fecharModal()">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+            <div id="corpoModal">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================================
+         RODAPÉ TÉCNICO
+    =========================================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function(){
+
+            if(typeof abrirModulo === "function"){
+
+                abrirModulo("dashboard");
+
+            }
+
+        });
+
+    </script>
+
+
+    <?!= HtmlService.createHtmlOutputFromFile("js").getContent(); ?>
+
+</body>
+
+</html>

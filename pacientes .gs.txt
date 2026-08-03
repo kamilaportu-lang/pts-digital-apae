@@ -1,0 +1,52 @@
+function salvarPaciente(dados) {
+
+  const aba = abaPacientes();
+
+  if (cpfExiste(dados.cpf)) {
+    return {
+      sucesso: false,
+      mensagem: "CPF já cadastrado."
+    };
+  }
+
+  if (dados.cns && cnsExiste(dados.cns)) {
+    return {
+      sucesso: false,
+      mensagem: "CNS já cadastrado."
+    };
+  }
+
+  const codigo = gerarCodigoPaciente();
+
+  const idade = calcularIdade(dados.nascimento);
+
+  aba.appendRow([
+    codigo,
+    dados.nome,
+    dados.nascimento,
+    idade,
+    dados.sexo,
+    dados.genero,
+    dados.etnia,
+    dados.cpf,
+    dados.cns,
+    dados.mae,
+    dados.responsavel,
+    dados.telefone,
+    dados.whatsapp,
+    dados.municipio,
+    dados.cid,
+    dados.deficiencia,
+    dados.especialidade,
+    dados.ingresso,
+    dados.status,
+    dados.observacoes
+  ]);
+
+  return {
+    sucesso: true,
+    codigo: codigo,
+    mensagem: "Paciente cadastrado com sucesso!"
+  };
+
+}

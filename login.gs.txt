@@ -1,0 +1,29 @@
+function verificarLogin(usuario, senha){
+
+const aba = abrirPlanilha().getSheetByName(ABA_USUARIOS);
+
+const dados = aba.getDataRange().getValues();
+
+for(let i=1;i<dados.length;i++){
+
+if(dados[i][0]==usuario && dados[i][1]==senha){
+
+return{
+
+sucesso:true,
+nome:dados[i][2],
+perfil:dados[i][3]
+
+};
+
+}
+
+}
+
+return{
+
+sucesso:false
+
+};
+
+}

@@ -1,0 +1,651 @@
+<script>
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    abrirAba("equipe");
+});
+
+
+
+function abrirAba(nomeAba) {
+
+    // Esconde todas as abas
+    const abas = document.querySelectorAll(".aba");
+
+    abas.forEach(function(aba){
+        aba.style.display = "none";
+    });
+
+    // Mostra somente a aba escolhida
+    const abaSelecionada = document.getElementById(nomeAba);
+
+    if(abaSelecionada){
+        abaSelecionada.style.display = "block";
+    }
+
+}
+
+
+
+function pesquisarPacientePTS() {
+
+    const texto = document.getElementById("pesquisaPaciente").value.trim();
+
+    if (texto == "") {
+        alert("Digite o código ou nome do paciente.");
+        return;
+    }
+
+    google.script.run
+        .withSuccessHandler(function(resposta) {
+
+            console.log(resposta);
+
+            preencherPacientePTS(resposta);
+
+        })
+        .withFailureHandler(function(erro) {
+
+            alert("Erro:\n\n" + erro.message);
+
+        })
+        .pesquisarPaciente(texto);
+
+}
+function preencherPacientePTS(paciente){
+
+    if(!paciente){
+        alert("Paciente não encontrado.");
+        return;
+    }
+
+    document.getElementById("codigoPaciente").value = paciente[0];
+    document.getElementById("nomePaciente").value = paciente[1];
+    document.getElementById("idadePaciente").value = paciente[3];
+    document.getElementById("sexoPaciente").value = paciente[4];
+    document.getElementById("generoPaciente").value = paciente[5];
+    document.getElementById("etniaPaciente").value = paciente[6];
+    document.getElementById("cidPaciente").value = paciente[14];
+    document.getElementById("deficienciaPaciente").value = paciente[15];
+    document.getElementById("especialidadePaciente").value = paciente[16];
+    document.getElementById("statusPaciente").value = paciente[18];
+
+}
+function montarEquipe(){
+
+    let equipe=[];
+
+    document.querySelectorAll(".tabelaEquipe tr").forEach(function(linha,index){
+
+        if(index===0) return;
+
+        const check = linha.cells[0].querySelector("input");
+
+        if(check.checked){
+
+            equipe.push({
+
+                profissional:linha.cells[1].innerText,
+
+                nome:linha.cells[2]
+                    .querySelector("input")
+                    .value
+
+            });
+
+        }
+
+    });
+
+    return equipe;
+
+}
+
+
+
+function salvarPTS(){
+
+    if(document.getElementById("codigoPaciente").value==""){
+
+        alert("Pesquise um paciente.");
+
+        return;
+
+    }
+
+    const dados={
+
+        codigoPaciente:
+
+            document.getElementById("codigoPaciente").value,
+
+        nome:
+
+            document.getElementById("nomePaciente").value,
+
+        equipe:
+
+            montarEquipe(),
+
+        diagnostico:
+
+            document.getElementById("diagnostico") ?
+            document.getElementById("diagnostico").value : "",
+
+        potencialidades:
+
+            document.getElementById("potencialidades") ?
+            document.getElementById("potencialidades").value : "",
+
+        necessidades:
+
+            document.getElementById("necessidades") ?
+            document.getElementById("necessidades").value : "",
+
+        contextoFamiliar:
+
+            document.getElementById("contextoFamiliar") ?
+            document.getElementById("contextoFamiliar").value : "",
+
+        barreiras:
+
+            document.getElementById("barreiras") ?
+            document.getElementById("barreiras").value : "",
+
+        objetivoGeral:
+
+            document.getElementById("objetivoGeral") ?
+            document.getElementById("objetivoGeral").value : "",
+
+        metas:
+
+            document.getElementById("metas") ?
+            document.getElementById("metas").value : "",
+
+        condutas:
+
+            document.getElementById("condutas") ?
+            document.getElementById("condutas").value : "",
+
+        observacoes:
+
+            document.getElementById("observacoes") ?
+            document.getElementById("observacoes").value : ""
+
+    };
+
+        google.script.run
+       .withSuccessHandler(function(){
+
+        alert("CHEGOU NO SUCCESS");
+
+      })
+      .withFailureHandler(function(e){
+
+      alert("ERRO:\n\n" + e.message);
+
+     })
+    .salvarConduta(dados);
+
+   }
+
+
+
+function limparPTS(){
+
+    document.querySelectorAll("textarea").forEach(function(c){
+
+        c.value="";
+
+    });
+
+    document.querySelectorAll("input[type=text]").forEach(function(c){
+
+        if(!c.hasAttribute("readonly")){
+
+            c.value="";
+
+        }
+
+    });
+
+    document.querySelectorAll("input[type=checkbox]").forEach(function(c){
+
+        c.checked=false;
+
+    });
+
+}
+
+function salvarEquipePTS() {
+
+    // Verifica se um paciente foi pesquisado
+    const codigo = document.getElementById("codigoPaciente").value;
+
+    if (codigo == "") {
+        alert("Pesquise um paciente primeiro.");
+        return;
+    }
+
+    const dados = {
+
+        codigoPaciente: codigo,
+
+        dataReuniao: document.getElementById("dataReuniao").value,
+
+        coordenador: document.getElementById("coordenador").value,
+
+        medico: document.getElementById("txtMedico").value,
+        fisioterapeuta: document.getElementById("txtFisioterapeuta").value,
+        fono: document.getElementById("txtFono").value,
+        to: document.getElementById("txtTO").value,
+        psicologo: document.getElementById("txtPsicologo").value,
+        assistenteSocial: document.getElementById("txtAssistenteSocial").value,
+        pedagogo: document.getElementById("txtPedagogo").value,
+        educacaoFisica: document.getElementById("txtEducacaoFisica").value,
+        nutricionista: document.getElementById("txtNutricionista").value,
+        enfermeiro: document.getElementById("txtEnfermeiro").value,
+        outros: document.getElementById("txtOutros").value,
+
+        objetivo: document.getElementById("objetivoReuniao").value,
+        encaminhamento: document.getElementById("encaminhamento").value,
+        observacoes: document.getElementById("observacoes").value
+
+    };
+
+    google.script.run
+        .withSuccessHandler(function(retorno){
+
+            alert("Equipe salva com sucesso!\nID: " + retorno.id);
+
+        })
+        .withFailureHandler(function(erro){
+
+            alert("Erro ao salvar:\n\n" + erro.message);
+
+        })
+        .salvarEquipe(dados);
+
+}
+
+function salvarObjetivoPTS(){
+
+    let profissionais = [];
+
+    document.querySelectorAll(".profissionaisGrid input[type='checkbox']").forEach(function(item){
+
+        if(item.checked){
+            profissionais.push(item.value);
+        }
+
+    });
+
+    const dados = {
+
+        idPTS: "", // vamos gerar depois
+
+        codigoPaciente: document.getElementById("codigoPaciente").value,
+        data: document.getElementById("objData").value,
+
+        objetivo: document.getElementById("objObjetivo").value,
+
+        cif: document.getElementById("objCif").value,
+
+        prioridade: document.getElementById("objPrioridade").value,
+
+        prazo: document.getElementById("objPrazo").value,
+
+        profissionais: profissionais.join(", "),
+
+        criterio: document.getElementById("objCriterio").value,
+
+        observacoes: document.getElementById("objObs").value,
+
+        status: document.getElementById("objStatus").value,
+
+        origem: document.getElementById("objOrigem").value
+
+    };
+
+    google.script.run
+      .withSuccessHandler(function(){
+
+          alert("Objetivo salvo com sucesso!");
+
+          limparObjetivo();
+
+          listarObjetivos();
+
+      })
+      .withFailureHandler(function(e){
+
+          alert("Erro: " + e.message);
+
+      })
+      .salvarObjetivo(dados);
+
+}
+
+
+function listarCondutas() {
+
+    const codigo = document.getElementById("codigoPaciente").value;
+
+    if (!codigo) {
+        document.getElementById("listaCondutas").innerHTML =
+            "<p>Nenhum paciente selecionado.</p>";
+        return;
+    }
+
+    google.script.run
+        .withSuccessHandler(function(lista){
+
+            console.log("Lista recebida:", lista);
+
+            let html = "";
+
+            if (!lista || lista.length === 0) {
+
+                html = "<p>Nenhuma conduta cadastrada.</p>";
+
+            } else {
+
+                html += "<table class='tabelaPTS'>";
+                html += "<tr>";
+                html += "<th>Data</th>";
+                html += "<th>Profissional</th>";
+                html += "<th>Objetivo</th>";
+                html += "<th>Status</th>";
+                html += "</tr>";
+
+                lista.forEach(function(item){
+
+                    html += "<tr>";
+                    html += "<td>" + item.data + "</td>";
+                    html += "<td>" + item.profissional + "</td>";
+                    html += "<td>" + item.objetivo + "</td>";
+                    html += "<td>" + item.status + "</td>";
+                    html += "</tr>";
+
+                });
+
+                html += "</table>";
+            }
+
+            document.getElementById("listaCondutas").innerHTML = html;
+
+        })
+        .withFailureHandler(function(erro){
+
+            alert("Erro: " + erro.message);
+
+        })
+        .buscarCondutas(codigo);
+
+}
+function finalizarPTS(){
+
+    document.querySelectorAll(".aba").forEach(function(div){
+        div.style.display = "none";
+    });
+
+    document.getElementById("finalizar").style.display = "block";
+
+}
+function salvarConduta() {
+
+    const dados = {
+
+        idPTS: "",
+
+        codigoPaciente: document.getElementById("codigoPaciente").value,
+
+        data: document.getElementById("condData").value,
+
+        profissional: document.getElementById("condProfissional").value,
+
+        especialidade: document.getElementById("condEspecialidade").value,
+
+        objetivo: document.getElementById("condObjetivo").value,
+
+        conduta: document.getElementById("conduta").value,
+
+        frequencia: document.getElementById("condFrequencia").value,
+
+        status: document.getElementById("condStatus").value,
+
+        evolucao: document.getElementById("condEvolucao").value
+
+    };
+
+    if (dados.codigoPaciente == "") {
+        alert("Pesquise um paciente antes.");
+        return;
+    }
+
+    if (dados.conduta == "") {
+        alert("Informe a conduta.");
+        return;
+    }
+
+    google.script.run
+    .withSuccessHandler(function (resposta) {
+
+        alert("✅ Conduta salva com sucesso!");
+
+        console.log("Chamando listarCondutas...");
+        listarCondutas();
+
+        limparConduta();
+
+        listarCondutas();
+
+    })
+    .withFailureHandler(function (erro) {
+
+        alert("❌ " + erro.message);
+
+    })
+    .salvarConduta(dados);
+
+}
+
+function limparConduta(){
+
+    document.getElementById("condData").value = "";
+    document.getElementById("condProfissional").value = "";
+    document.getElementById("condEspecialidade").value = "";
+    document.getElementById("condObjetivo").value = "";
+    document.getElementById("conduta").value = "";
+    document.getElementById("condFrequencia").selectedIndex = 0;
+    document.getElementById("condStatus").selectedIndex = 0;
+    document.getElementById("condEvolucao").value = "";
+
+}
+
+function salvarMomento1() {
+
+  const dados = {
+    historiaCER: document.getElementById("historiaCER").value,
+    medicacoes: document.getElementById("medicacoes").value,
+    alimentacao: document.getElementById("alimentacao").value,
+    sono: document.getElementById("sono").value,
+    chegadaCER: document.getElementById("chegadaCER").value,
+    redeApoio: document.getElementById("redeApoio").value
+  };
+
+  google.script.run
+    .withSuccessHandler(function () {
+      mostrarToast("Momento 1 salvo com sucesso!");
+    })
+    .withFailureHandler(function (erro) {
+      alert("Erro ao salvar: " + erro.message);
+    })
+    .salvarMomento1(dados);
+}
+
+<script>
+
+let pacienteAtual = null;
+let ptsAtual = null;
+
+/****************************************
+ ABRIR PACIENTE
+****************************************/
+function abrirPTS(codigoPaciente){
+
+    google.script.run
+
+    .withSuccessHandler(function(retorno){
+
+        if(!retorno.sucesso){
+
+            alert(retorno.mensagem);
+
+            return;
+
+        }
+
+        pacienteAtual = retorno.paciente;
+
+        document.getElementById("codigoPaciente").value =
+            pacienteAtual.codigo;
+
+        google.script.run
+
+        .withSuccessHandler(function(pts){
+
+    if(!pts){
+
+        alert("PTS não encontrado.");
+
+        return;
+
+    }
+
+    ptsAtual = pts;
+
+    document.getElementById("codigoPTS").value =
+        pts.codigoPTS;
+
+    carregarMomentoAtual();
+
+})
+
+        .novoPTS(pacienteAtual.codigo);
+
+    })
+
+    .carregarPacientePTS(codigoPaciente);
+
+}
+
+
+/****************************************
+ CARREGA MOMENTO
+****************************************/
+
+function carregarMomentoAtual(){
+
+    google.script.run
+
+    .withSuccessHandler(function(dados){
+
+        if(!dados) return;
+
+        if(document.getElementById("historiaCER"))
+            historiaCER.value=dados.historiaCER||"";
+
+        if(document.getElementById("medicacoes"))
+            medicacoes.value=dados.medicacoes||"";
+
+        if(document.getElementById("alimentacao"))
+            alimentacao.value=dados.alimentacao||"";
+
+        if(document.getElementById("sono"))
+            sono.value=dados.sono||"";
+
+        if(document.getElementById("chegadaCER"))
+            chegadaCER.value=dados.chegadaCER||"";
+
+        if(document.getElementById("redeApoio"))
+            redeApoio.value=dados.redeApoio||"";
+
+    })
+
+    .carregarMomento1(
+
+        document.getElementById("codigoPTS").value
+
+    );
+
+}
+
+
+/****************************************
+ SALVAR MOMENTO
+****************************************/
+
+function salvarMomento1(){
+
+    const dados={
+
+        codigoPTS:
+            codigoPTS.value,
+
+        codigoPaciente:
+            codigoPaciente.value,
+
+        historiaCER:
+            historiaCER.value,
+
+        medicacoes:
+            medicacoes.value,
+
+        alimentacao:
+            alimentacao.value,
+
+        sono:
+            sono.value,
+
+        chegadaCER:
+            chegadaCER.value,
+
+        redeApoio:
+            redeApoio.value
+
+    };
+
+    google.script.run
+
+    .withSuccessHandler(function(retorno){
+
+        alert(retorno.mensagem);
+
+    })
+
+    .salvarMomento1(dados);
+
+}
+
+
+/****************************************
+ NAVEGAÇÃO
+****************************************/
+
+function abrirModulo(nome){
+
+    google.script.run
+
+    .withSuccessHandler(function(html){
+
+        document.getElementById("conteudo").innerHTML=html;
+
+    })
+
+    .include(nome);
+
+}
+
+</script>
+</script>

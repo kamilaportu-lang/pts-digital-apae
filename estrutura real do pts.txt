@@ -1,0 +1,135 @@
+ estrutura real do sistema pts
+
+Ficaria assim
+MENU
+
+👤 Cadastro do Paciente
+
+📖 Projeto Terapêutico Singular
+
+📅 Reavaliações
+
+📊 Relatórios
+Dentro do PTS
+ETAPA 1
+Usuário e Família
+
+• Dados
+• Momento 1
+• Momento 2
+• Momento 3
+• Momento 4
+
+↓
+
+ETAPA 2
+Equipe Multiprofissional
+
+↓
+
+ETAPA 3
+Objetivos
+
+↓
+
+ETAPA 4
+Condutas
+
+↓
+
+Finalizar PTS
+
+Quando o PTS for finalizado, o sistema grava:
+
+PTS nº 001
+Data
+Profissional de referência
+Objetivos
+Condutas
+CIF
+Assinaturas
+Depois entra a Reavaliação
+
+Ao abrir a Reavaliação, o sistema já carrega automaticamente:
+
+Nome
+Prontuário
+CID
+Profissional de referência
+Data de nascimento
+Dados do último PTS
+
+Como aparecem no formulário.
+
+Depois a tela fica organizada em etapas também.
+
+Etapa 1
+
+🟢 Necessidades atuais
+
+🟢 Balança da vulnerabilidade
+
+fatores de risco
+fatores de proteção
+
+(baseado na primeira página do formulário)
+
+Etapa 2
+
+📊 Evolução dos indicadores CIF
+
+O sistema pode puxar automaticamente os indicadores registrados no PTS anterior e permitir comparar com a nova avaliação. Isso corresponde ao acompanhamento das edições anteriores mostrado no formulário.
+
+Etapa 3
+
+📋 Estratégias
+
+articulação da rede
+apoio matricial
+engajamento da família
+outras estratégias
+
+Etapa 4
+
+🎯 Ações da equipe
+
+👨‍👩‍👦 Ações da família
+
+📅 Monitoramento
+
+📈 Estimativa de alta
+
+✍ Assinaturas
+
+Tudo seguindo as páginas finais do formulário.
+
+A melhor parte
+
+Pensei em uma funcionalidade que pode ser um diferencial do sistema.
+
+Quando o profissional clicar em "Nova Reavaliação", o sistema pode perguntar:
+
+Basear esta reavaliação em qual edição?
+
+○ PTS Inicial
+○ Reavaliação 1
+○ Reavaliação 2
+○ Reavaliação 3
+
+Depois ele cria automaticamente a próxima edição:
+
+PTS Nº 001
+
+Reavaliação 01
+
+↓
+
+Reavaliação 02
+
+↓
+
+Reavaliação 03
+
+↓
+
+Alta

@@ -1,0 +1,19 @@
+function gerarCodigoReavaliacao(){
+
+return "REV"+Utilities.formatDate(
+
+new Date(),
+
+Session.getScriptTimeZone(),
+
+"yyyyMMddHHmmss"
+
+);
+
+}
+
+function abaReavaliacao(){
+
+return abrirPlanilha().getSheetByName(ABA_REAVALIACOES);
+
+}

@@ -1,0 +1,232 @@
+/*************************************************
+ * CONFIGURAÇÃO
+ *************************************************/
+
+const NOME_ABA_PTS = "PTS";
+
+/*************************************************
+ * RETORNA A ABA PTS
+ *************************************************/
+
+function obterAbaPTS() {
+
+  return SpreadsheetApp
+    .getActiveSpreadsheet()
+    .getSheetByName(NOME_ABA_PTS);
+
+}
+
+/*************************************************
+ * GERA CÓDIGO DO PTS
+ *************************************************/
+
+function gerarCodigoPTS() {
+
+  const aba = obterAbaPTS();
+
+  const ultimaLinha = aba.getLastRow();
+
+  if (ultimaLinha <= 1) {
+    return "PTS000001";
+  }
+
+  const codigo = aba
+    .getRange(ultimaLinha, 1)
+    .getDisplayValue();
+
+  const numero = Number(
+    codigo.replace("PTS", "")
+  ) + 1;
+
+  return "PTS" + Utilities.formatString("%06d", numero);
+
+}
+
+/*************************************************
+ * VERIFICA SE O PACIENTE JÁ POSSUI PTS
+ *************************************************/
+
+function existePTS(codigoPaciente){
+
+  const dados = obterAbaPTS()
+    .getDataRange()
+    .getValues();
+
+  for(let i = 1; i < dados.length; i++){
+
+    if(String(dados[i][1]) === String(codigoPaciente)){
+      return true;
+    }
+
+  }
+
+  return false;
+
+}
+
+/*************************************************
+ * ABRE PTS
+ *************************************************/
+
+function abrirPTS(codigoPaciente){
+
+  const dados = obterAbaPTS()
+    .getDataRange()
+    .getValues();
+
+  for(let i = 1; i < dados.length; i++){
+
+    if(String(dados[i][1]) === String(codigoPaciente)){
+      return dados[i];
+    }
+
+  }
+
+  return null;
+
+}
+
+/*************************************************
+ * CARREGA PACIENTE
+ *************************************************/
+
+function carregarPacientePTS(codigoPaciente){
+
+  return pesquisarPaciente(codigoPaciente);
+
+}
+
+/*************************************************
+ * SALVAR PTS
+ *************************************************/
+
+function salvarPTS(dados) {
+
+  const aba = obterAbaPTS();
+
+  const codigoPTS = gerarCodigoPTS();
+
+  aba.appendRow([
+
+    codigoPTS,
+    dados.codigoPaciente,
+    dados.nome,
+    new Date(),
+    "EM ELABORAÇÃO"
+
+  ]);
+
+  return {
+    sucesso: true,
+    codigoPTS: codigoPTS,
+    mensagem: "PTS criado com sucesso!"
+  };
+
+}
+/*************************************************
+ * SALVAR MOMENTO 1
+ *************************************************/
+
+function salvarMomento1(dados){
+
+  const aba = SpreadsheetApp
+    .getActiveSpreadsheet()
+    .getSheetByName("PTS_MOMENTO1");
+
+  const valores = aba.getDataRange().getValues();
+
+  // Procura se já existe registro para o Código PTS
+  for(let i = 1; i < valores.length; i++){
+
+    if(String(valores[i][0]) === String(dados.codigoPTS)){
+
+      aba.getRange(i + 1, 3, 1, 6).setValues([[
+        dados.historiaCER,
+        dados.medicacoes,
+        dados.alimentacao,
+        dados.sono,
+        dados.chegadaCER,
+        dados.redeApoio
+      ]]);
+
+      aba.getRange(i + 1, 9).setValue(new Date());
+
+      return {
+        sucesso:true,
+        mensagem:"Momento 1 atualizado com sucesso."
+      };
+
+    }
+
+  }
+
+  // Se não existir, cria um novo registro
+  aba.appendRow([
+
+    dados.codigoPTS,
+
+    dados.codigoPaciente,
+
+    dados.historiaCER,
+
+    dados.medicacoes,
+
+    dados.alimentacao,
+
+    dados.sono,
+
+    dados.chegadaCER,
+
+    dados.redeApoio,
+
+    new Date()
+
+  ]);
+
+  return {
+
+    sucesso:true,
+
+    mensagem:"Momento 1 salvo com sucesso."
+
+  };
+
+}
+
+/*************************************************
+ * CRIAR NOVO PTS
+ *************************************************/
+
+function novoPTS(codigoPaciente) {
+
+  // Busca os dados do paciente
+  const paciente = pesquisarPaciente(codigoPaciente);
+
+  if (!paciente) {
+    throw new Error("Paciente não encontrado.");
+  }
+
+  // Verifica se já existe PTS
+  if (existePTS(codigoPaciente)) {
+    return abrirPTS(codigoPaciente);
+  }
+
+  // Cria novo código
+  const codigoPTS = gerarCodigoPTS();
+
+  // Salva na aba PTS
+  obterAbaPTS().appendRow([
+    codigoPTS,
+    codigoPaciente,
+    paciente.nome,
+    new Date(),
+    "EM ELABORAÇÃO"
+  ]);
+
+  return {
+    codigoPTS: codigoPTS,
+    codigoPaciente: codigoPaciente,
+    nome: paciente.nome
+  };
+
+}

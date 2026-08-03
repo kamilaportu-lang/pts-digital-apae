@@ -1,0 +1,299 @@
+<style>
+
+
+
+body{
+
+    margin:0;
+    padding:20px;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f7fb;
+
+}
+
+.containerPTS{
+
+    max-width:1400px;
+    margin:auto;
+
+}
+
+
+
+.tituloPTS{
+
+    background:#005baa;
+    color:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:20px;
+    box-shadow:0 3px 8px rgba(0,0,0,.15);
+
+}
+
+.tituloPTS h2{
+
+    margin:0;
+    font-size:28px;
+
+}
+
+.tituloPTS p{
+
+    margin-top:8px;
+    opacity:.9;
+
+}
+
+
+
+.cardPaciente{
+
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.10);
+    margin-bottom:20px;
+
+}
+
+
+
+.linhaPesquisa{
+
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+
+}
+
+.linhaPesquisa input{
+
+    flex:1;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+
+}
+
+.linhaPesquisa button{
+
+    background:#005baa;
+    color:white;
+    border:none;
+    border-radius:6px;
+    padding:12px 25px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+
+}
+
+.linhaPesquisa button:hover{
+
+    background:#0076d7;
+
+}
+
+
+.dadosPaciente{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+
+}
+
+.campo{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.campo.grande{
+
+    grid-column:span 2;
+
+}
+
+.campo label{
+
+    font-weight:bold;
+    margin-bottom:5px;
+    color:#555;
+
+}
+
+.campo input{
+
+    padding:10px;
+    border:1px solid #d7d7d7;
+    border-radius:6px;
+    background:#fafafa;
+
+}
+
+
+.menuAbas{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+
+}
+
+.menuAbas button{
+
+    background:#e9eef6;
+    color:#005baa;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+
+}
+
+.menuAbas button:hover{
+
+    background:#005baa;
+    color:white;
+
+}
+
+
+.aba{
+
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.10);
+    margin-bottom:20px;
+
+}
+
+.aba h3{
+
+    margin-top:0;
+    color:#005baa;
+
+}
+
+
+
+.tabelaEquipe{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.tabelaEquipe th{
+
+    background:#005baa;
+    color:white;
+    padding:12px;
+
+}
+
+.tabelaEquipe td{
+
+    border:1px solid #ddd;
+    padding:10px;
+
+}
+
+.tabelaEquipe input[type=text]{
+
+    width:100%;
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:5px;
+
+}
+
+
+
+textarea{
+
+    width:100%;
+    min-height:120px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    resize:vertical;
+    font-size:14px;
+
+}
+
+
+
+.botaoSalvar{
+
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+
+}
+
+.botaoSalvar:hover{
+
+    background:#218838;
+
+}
+
+.botaoCancelar{
+
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+
+}
+
+.botaoCancelar:hover{
+
+    background:#b52b37;
+
+}
+
+
+
+@media(max-width:768px){
+
+    .campo.grande{
+
+        grid-column:span 1;
+
+    }
+
+    .linhaPesquisa{
+
+        flex-direction:column;
+
+    }
+
+    .menuAbas{
+
+        flex-direction:column;
+
+    }
+
+}
+
+</style>

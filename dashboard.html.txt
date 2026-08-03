@@ -1,0 +1,55 @@
+<div class="dashboard">
+
+<h1>
+
+PTS Digital APAE
+
+</h1>
+
+<p class="descricao">
+
+Sistema de Gestão do Projeto Terapêutico Singular
+
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+Pacientes
+
+<h2 id="pacientes">
+
+0
+
+</h2>
+
+</div>
+
+<div class="card">
+
+PTS
+
+<h2>
+
+0
+
+</h2>
+
+</div>
+
+<div class="card">
+
+Reavaliações
+
+<h2>
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>

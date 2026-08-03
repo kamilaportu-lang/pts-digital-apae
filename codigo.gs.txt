@@ -1,0 +1,40 @@
+function doGet() {
+  return HtmlService
+    .createTemplateFromFile("index")
+    .evaluate()
+    .setTitle("PTS Digital APAE")
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+// Carrega arquivos HTML
+function include(nome) {
+  return HtmlService
+    .createHtmlOutputFromFile(nome)
+    .getContent();
+}
+
+// Abre telas
+function abrirDashboard() {
+  return HtmlService.createHtmlOutputFromFile("dashboard").getContent();
+}
+
+function abrirTelaPacientes() {
+  return HtmlService.createHtmlOutputFromFile("paciente").getContent();
+}
+
+
+function abrirTelaPTS() {
+
+  return HtmlService
+    .createTemplateFromFile("momento1")
+    .evaluate()
+    .getContent();
+
+}
+function abrirTelaReavaliacao() {
+  return HtmlService.createHtmlOutputFromFile("reavaliacao").getContent();
+}
+
+function abrirTelaRelatorios() {
+  return HtmlService.createHtmlOutputFromFile("relatorios").getContent();
+}

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <base target="_top">
+
+  <?!= include("css"); ?>
+  <?!= include("pts.css"); ?>
+
+</head>
+
+<body>
+
+<div class="containerPTS">
+
+    <div class="tituloPTS">
+
+        <h2>PROJETO TERAPÊUTICO SINGULAR</h2>
+
+        <p>PTS Digital - APAE Feira de Santana</p>
+
+    </div>
+
+    <!-- ==========================
+         PESQUISA PACIENTE
+    =========================== -->
+
+    <div class="cardPaciente">
+
+        <div class="linhaPesquisa">
+
+            <input
+                type="text"
+                id="pesquisaPaciente"
+                placeholder="Digite o código ou nome do paciente">
+
+            <button type="button" onclick="pesquisarPacientePTS()">
+                        🔍 Pesquisar
+                   </button>
+
+        </div>
+
+        <div class="dadosPaciente">
+
+            <div class="campo">
+                <label>Código</label>
+                <input id="codigoPaciente" readonly>
+            </div>
+
+            <div class="campo grande">
+                <label>Nome</label>
+                <input id="nomePaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>Idade</label>
+                <input id="idadePaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>Sexo</label>
+                <input id="sexoPaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>Gênero</label>
+                <input id="generoPaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>Etnia</label>
+                <input id="etniaPaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>CID</label>
+                <input id="cidPaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>Deficiência</label>
+                <input id="deficienciaPaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>Especialidade</label>
+                <input id="especialidadePaciente" readonly>
+            </div>
+
+            <div class="campo">
+                <label>Status</label>
+                <input id="statusPaciente" readonly>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================
+            MENU
+    =========================== -->
+
+    <div class="menuAbas">
+
+        <button type="button" onclick="abrirAba('equipe')">
+            👥 Equipe
+        </button>
+
+        <button type="button" onclick="abrirAba('avaliacao')">
+            📝 Avaliação
+        </button>
+
+        <button type="button" onclick="abrirAba('objetivos')">
+            🎯 Objetivos
+        </button>
+
+        <button type="button" onclick="abrirAba('condutas')">
+            📋 Condutas
+        </button>
+
+        <button type="button" onclick="abrirAba('reavaliacao')">
+            📅 Reavaliação
+        </button>
+
+        <button type="button" onclick="abrirAba('finalizar')">
+            ✔ Finalizar
+        </button>
+
+    </div>
+
+    <!-- ==========================
+            ABA EQUIPE
+    =========================== -->
+
+  <div id="equipe" class="aba">
+
+    <h3>👥 Equipe Multiprofissional</h3>
+
+    <div class="cardEquipe">
+
+        <div class="linhaFormulario">
+
+            <div class="campo">
+                <label>Data da Reunião</label>
+                <input type="date" id="dataReuniao">
+            </div>
+
+            <div class="campo">
+                <label>Coordenador</label>
+                <input type="text" id="coordenador" placeholder="Nome do coordenador">
+            </div>
+
+        </div>
+
+        <div class="campo">
+            <label>Objetivo da Reunião</label>
+            <textarea id="objetivoReuniao" rows="3"></textarea>
+        </div>
+
+    </div>
+
+    <table class="tabelaEquipe">
+
+        <tr>
+            <th width="90">Participou</th>
+            <th width="230">Profissional</th>
+            <th>Nome</th>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkMedico"></td>
+            <td>Médico</td>
+            <td><input type="text" id="txtMedico"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkFisioterapeuta"></td>
+            <td>Fisioterapeuta</td>
+            <td><input type="text" id="txtFisioterapeuta"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkFono"></td>
+            <td>Fonoaudiólogo</td>
+            <td><input type="text" id="txtFono"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkTO"></td>
+            <td>Terapeuta Ocupacional</td>
+            <td><input type="text" id="txtTO"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkPsicologo"></td>
+            <td>Psicólogo</td>
+            <td><input type="text" id="txtPsicologo"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkAssistenteSocial"></td>
+            <td>Assistente Social</td>
+            <td><input type="text" id="txtAssistenteSocial"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkPedagogo"></td>
+            <td>Pedagogo</td>
+            <td><input type="text" id="txtPedagogo"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkEducacaoFisica"></td>
+            <td>Educador Físico</td>
+            <td><input type="text" id="txtEducacaoFisica"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkNutricionista"></td>
+            <td>Nutricionista</td>
+            <td><input type="text" id="txtNutricionista"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkEnfermeiro"></td>
+            <td>Enfermeiro(a)</td>
+            <td><input type="text" id="txtEnfermeiro"></td>
+        </tr>
+
+        <tr>
+            <td align="center"><input type="checkbox" id="chkOutros"></td>
+            <td>Outro Profissional</td>
+            <td><input type="text" id="txtOutros"></td>
+        </tr>
+
+    </table>
+
+    <div class="campo" style="margin-top:20px;">
+        <label>Encaminhamentos</label>
+        <textarea id="encaminhamento" rows="4"></textarea>
+    </div>
+
+    <div class="campo">
+        <label>Observações</label>
+        <textarea id="observacoes" rows="4"></textarea>
+    </div>
+
+    <div class="botoesEquipe" style="margin-top:20px;">
+
+        <button type="button" onclick="salvarEquipePTS()">
+            💾 Salvar Equipe
+        </button>
+
+        <button type="button" onclick="limparEquipe()">
+            🗑 Limpar
+        </button>
+
+        <button type="button" onclick="abrirAba('avaliacao')">
+            ➜ Próxima Etapa
+        </button>
+
+    </div>
+
+
+</div>
+
+<div id="avaliacao" class="aba" style="display:none;">
+
+    <h3>📝 Avaliação Geral - Baseada na CIF</h3>
+
+    <div class="cardEquipe">
+
+        <div class="linhaFormulario">
+
+            <div class="campo">
+                <label>Data da Avaliação</label>
+                <input type="date" id="dataAvaliacao">
+            </div>
+
+            <div class="campo">
+                <label>Coordenador da Avaliação</label>
+                <input type="text" id="coordenadorAvaliacao">
+            </div>
+
+        </div>
+
+        <div class="campo">
+            <label>Queixa Principal</label>
+            <textarea id="queixaPrincipal" rows="3"></textarea>
+        </div>
+
+        <div class="campo">
+            <label>História Clínica</label>
+            <textarea id="historiaClinica" rows="4"></textarea>
+        </div>
+
+        <div class="campo">
+            <label>Conclusão Geral da Equipe</label>
+            <textarea id="conclusaoEquipe" rows="4"></textarea>
+        </div>
+
+    </div>
+
+    <h3>Classificação Internacional de Funcionalidade (CIF)</h3>
+
+    <table class="tabelaEquipe">
+
+        <tr>
+            <th>Domínio</th>
+            <th>Sem Alteração</th>
+            <th>Leve</th>
+            <th>Moderada</th>
+            <th>Grave</th>
+        </tr>
+
+        <tr>
+            <td>Mobilidade</td>
+            <td><input type="radio" name="mobilidade" value="0"></td>
+            <td><input type="radio" name="mobilidade" value="1"></td>
+            <td><input type="radio" name="mobilidade" value="2"></td>
+            <td><input type="radio" name="mobilidade" value="3"></td>
+        </tr>
+
+        <tr>
+            <td>Comunicação</td>
+            <td><input type="radio" name="comunicacao" value="0"></td>
+            <td><input type="radio" name="comunicacao" value="1"></td>
+            <td><input type="radio" name="comunicacao" value="2"></td>
+            <td><input type="radio" name="comunicacao" value="3"></td>
+        </tr>
+
+        <tr>
+            <td>Cognição</td>
+            <td><input type="radio" name="cognicao" value="0"></td>
+            <td><input type="radio" name="cognicao" value="1"></td>
+            <td><input type="radio" name="cognicao" value="2"></td>
+            <td><input type="radio" name="cognicao" value="3"></td>
+        </tr>
+
+        <tr>
+            <td>Linguagem</td>
+            <td><input type="radio" name="linguagem" value="0"></td>
+            <td><input type="radio" name="linguagem" value="1"></td>
+            <td><input type="radio" name="linguagem" value="2"></td>
+            <td><input type="radio" name="linguagem" value="3"></td>
+        </tr>
+
+        <tr>
+            <td>Autocuidado</td>
+            <td><input type="radio" name="autocuidado" value="0"></td>
+            <td><input type="radio" name="autocuidado" value="1"></td>
+            <td><input type="radio" name="autocuidado" value="2"></td>
+            <td><input type="radio" name="autocuidado" value="3"></td>
+        </tr>
+
+        <tr>
+            <td>Aprendizagem</td>
+            <td><input type="radio" name="aprendizagem" value="0"></td>
+            <td><input type="radio" name="aprendizagem" value="1"></td>
+            <td><input type="radio" name="aprendizagem" value="2"></td>
+            <td><input type="radio" name="aprendizagem" value="3"></td>
+        </tr>
+
+        <tr>
+            <td>Interação Social</td>
+            <td><input type="radio" name="interacao" value="0"></td>
+            <td><input type="radio" name="interacao" value="1"></td>
+            <td><input type="radio" name="interacao" value="2"></td>
+            <td><input type="radio" name="interacao" value="3"></td>
+        </tr>
+
+        <tr>
+            <td>Participação Familiar</td>
+            <td><input type="radio" name="familia" value="0"></td>
+            <td><input type="radio" name="familia" value="1"></td>
+            <td><input type="radio" name="familia" value="2"></td>
+            <td><input type="radio" name="familia" value="3"></td>
+        </tr>
+
+    </table>
+
+    <div class="campo" style="margin-top:20px;">
+        <label>Observações da Equipe</label>
+        <textarea id="observacoesAvaliacao" rows="5"></textarea>
+    </div>
+
+    <div class="botoesEquipe" style="margin-top:20px;">
+
+        <button type="button" onclick="salvarAvaliacaoPTS()">
+            💾 Salvar Avaliação
+        </button>
+
+        <button type="button" onclick="limparAvaliacao()">
+            🗑 Limpar
+        </button>
+
+        <button type="button" onclick="abrirAba('objetivos')">
+            ➜ Próxima Etapa
+        </button>
+
+    </div>
+
+</div>
+
+<div id="objetivos" class="aba" style="display:none;">
+
+    <h2>🎯 Objetivos Terapêuticos</h2>
+
+    <div class="cardEquipe">
+
+        <div class="linhaFormulario">
+
+            <div class="campo">
+                <label>Data</label>
+                <input type="date" id="objData">
+            </div>
+
+            <div class="campo">
+                <label>Prazo</label>
+                <input type="date" id="objPrazo">
+            </div>
+
+        </div>
+
+        <div class="campo">
+            <label>Objetivo Terapêutico</label>
+            <textarea id="objObjetivo" rows="3"></textarea>
+        </div>
+
+        <div class="linhaFormulario">
+
+            <div class="campo">
+                <label>Domínio CIF</label>
+
+                <select id="objCif">
+
+                    <option>Mobilidade</option>
+                    <option>Comunicação</option>
+                    <option>Cognição</option>
+                    <option>Linguagem</option>
+                    <option>Autocuidado</option>
+                    <option>Aprendizagem</option>
+                    <option>Interação Social</option>
+                    <option>Participação Familiar</option>
+                    <option>Comportamento</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label>Prioridade</label>
+
+                <select id="objPrioridade">
+
+                    <option>Alta</option>
+                    <option>Média</option>
+                    <option>Baixa</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="campo">
+
+            <label>Profissionais Envolvidos</label>
+
+            <div class="profissionaisGrid">
+
+                <label><input type="checkbox" value="Médico"> Médico</label>
+                <label><input type="checkbox" value="Fisioterapeuta"> Fisioterapeuta</label>
+                <label><input type="checkbox" value="Fonoaudiólogo"> Fonoaudiólogo</label>
+                <label><input type="checkbox" value="TO"> Terapia Ocupacional</label>
+                <label><input type="checkbox" value="Psicólogo"> Psicólogo</label>
+                <label><input type="checkbox" value="Assistente Social"> Assistente Social</label>
+                <label><input type="checkbox" value="Nutricionista"> Nutricionista</label>
+                <label><input type="checkbox" value="Pedagogo"> Pedagogo</label>
+                <label><input type="checkbox" value="Educador Físico"> Educador Físico</label>
+                <label><input type="checkbox" value="Enfermeiro"> Enfermeiro</label>
+
+            </div>
+
+        </div>
+
+        <div class="campo">
+            <label>Critério de Sucesso</label>
+            <textarea id="objCriterio" rows="3"></textarea>
+        </div>
+
+        <div class="campo">
+            <label>Observações</label>
+            <textarea id="objObs" rows="3"></textarea>
+        </div>
+
+        <div class="linhaFormulario">
+
+            <div class="campo">
+
+                <label>Status</label>
+
+                <select id="objStatus">
+
+                    <option>Pendente</option>
+                    <option>Em andamento</option>
+                    <option>Concluído</option>
+                    <option>Cancelado</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label>Origem</label>
+
+                <select id="objOrigem">
+
+                    <option>Reunião de Equipe</option>
+                    <option>Avaliação Geral</option>
+                    <option>Outro</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="botoesEquipe">
+
+            <button onclick="salvarObjetivoPTS()">
+                💾 Salvar
+            </button>
+
+            <button onclick="limparObjetivo()">
+                🗑 Limpar
+            </button>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Objetivos cadastrados</h3>
+
+    <div id="listaObjetivos"></div>
+
+
+
+</div>
+
+<div id="reavaliacao" class="aba" style="display:none;">
+
+    <h3>📅 Reavaliação</h3>
+
+    <div class="cardEquipe">
+        <button type="button">➕ Nova Reavaliação</button>
+    </div>
+
+</div>
+
+<div id="finalizar" class="aba" style="display:none;">
+
+    <h3>✔ Finalizar PTS</h3>
+
+    <div class="cardEquipe">
+        <button type="button">📄 Gerar PDF</button>
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CONDUTAS -->
+<!-- ========================= -->
+
+<div id="condutas" class="aba">
+
+    <div class="cardEquipe">
+
+        <h2>Condutas Terapêuticas</h2>
+
+        <div class="linhaFormulario">
+
+            <div class="campo">
+                <label>Data</label>
+                <input type="date" id="condData">
+            </div>
+
+            <div class="campo">
+                <label>Profissional</label>
+                <input type="text" id="condProfissional">
+            </div>
+
+            <div class="campo">
+                <label>Especialidade</label>
+                <input type="text" id="condEspecialidade">
+            </div>
+
+        </div>
+
+        <div class="linhaFormulario">
+
+            <div class="campo" style="flex:1">
+
+                <label>Objetivo Relacionado</label>
+
+                <select id="condObjetivo">
+                    <option value="">Selecione...</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="linhaFormulario">
+
+            <div class="campo" style="flex:1">
+
+                <label>Conduta Terapêutica</label>
+
+                <textarea
+                    id="conduta"
+                    rows="4"
+                    placeholder="Descreva a conduta..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+        <div class="linhaFormulario">
+
+            <div class="campo">
+
+                <label>Frequência</label>
+
+                <select id="condFrequencia">
+
+                    <option>Diária</option>
+                    <option>2x por semana</option>
+                    <option>3x por semana</option>
+                    <option>Semanal</option>
+                    <option>Quinzenal</option>
+                    <option>Mensal</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label>Status</label>
+
+                <select id="condStatus">
+
+                    <option>Planejada</option>
+                    <option>Em andamento</option>
+                    <option>Concluída</option>
+                    <option>Suspensa</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="linhaFormulario">
+
+            <div class="campo" style="flex:1">
+
+                <label>Evolução</label>
+
+                <textarea
+                    id="condEvolucao"
+                    rows="5"
+                    placeholder="Registrar evolução..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+        <div class="botoesEquipe">
+
+            <button onclick="salvarConduta()">
+                💾 Salvar Conduta
+            </button>
+
+            <button onclick="limparConduta()">
+                🗑 Limpar
+            </button>
+
+            <button
+                style="background:#1565C0;color:white;"
+                onclick="finalizarPTS()">
+
+                ✔ Finalizar PTS
+
+            </button>
+
+        </div>
+
+        <hr>
+
+        <h3>Condutas Registradas</h3>
+
+        <div id="listaCondutas"></div>
+
+    </div>
+
+</div>
+
+<?!= include("pts.js"); ?>
+
+</body>
+</html>

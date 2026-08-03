@@ -1,0 +1,364 @@
+<script>
+
+
+function abrirDashboard(){
+
+  google.script.run
+    .withSuccessHandler(function(html){
+      document.getElementById("conteudo").innerHTML = html;
+    })
+    .abrirDashboard();
+
+}
+
+function novoPaciente(){
+
+  google.script.run
+    .withSuccessHandler(function(html){
+
+      document.getElementById("conteudo").innerHTML = html;
+
+    })
+    .withFailureHandler(function(erro){
+
+      alert("Erro: " + erro.message);
+
+      console.log(erro);
+
+    })
+    .abrirTelaPacientes();
+
+}
+
+function novoPTS(){
+
+  google.script.run
+    .withSuccessHandler(function(html){
+
+      document.getElementById("conteudo").innerHTML = html;
+
+    })
+    .abrirTelaPTS();
+
+}
+
+function novaReavaliacao(){
+
+  google.script.run
+    .withSuccessHandler(function(html){
+      document.getElementById("conteudo").innerHTML = html;
+    })
+    .abrirTelaReavaliacao();
+
+}
+
+function relatorios(){
+
+  google.script.run
+    .withSuccessHandler(function(html){
+      document.getElementById("conteudo").innerHTML = html;
+    })
+    .abrirTelaRelatorios();
+
+}
+
+function novoCadastro(){
+
+  document.querySelectorAll("#conteudo input, #conteudo textarea").forEach(campo=>{
+    if(!campo.readOnly){
+      campo.value="";
+    }
+  });
+
+  document.querySelectorAll("#conteudo select").forEach(select=>{
+      select.selectedIndex=0;
+  });
+
+}
+
+
+function pesquisarPaciente() {
+
+  const texto = prompt("Digite o nome ou código");
+
+  if (!texto) return;
+
+  google.script.run
+    .withSuccessHandler(function(p){
+
+    if (!p){
+      alert("Paciente não encontrado.");
+      return;
+    }
+
+    document.getElementById("codigo").value = p[0];
+    document.getElementById("nome").value = p[1];
+    document.getElementById("nascimento").value = p[2];
+    document.getElementById("idade").value = p[3];
+    document.getElementById("sexo").value = p[4];
+    document.getElementById("genero").value = p[5];
+    document.getElementById("etnia").value = p[6];
+    document.getElementById("cpf").value = p[7];
+    document.getElementById("cns").value = p[8];
+    document.getElementById("mae").value = p[9];
+    document.getElementById("responsavel").value = p[10];
+    document.getElementById("telefone").value = p[11];
+    document.getElementById("whatsapp").value = p[12];
+    document.getElementById("municipio").value = p[13];
+    document.getElementById("cid").value = p[14];
+    document.getElementById("deficiencia").value = p[15];
+    document.getElementById("especialidade").value = p[16];
+    document.getElementById("ingresso").value = p[17];
+    document.getElementById("status").value = p[18];
+    document.getElementById("observacoes").value = p[19];
+
+})
+    .withFailureHandler(function(e){
+      alert(e.message);
+    })
+    .pesquisarPaciente(texto);
+
+}
+function preencherTabela(lista){
+
+  const tbody = document.querySelector("#tabelaPacientes tbody");
+
+  tbody.innerHTML = "";
+
+  lista.forEach(function(linha){
+
+    let tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${linha[0]}</td>
+      <td>${linha[1]}</td>
+      <td>${linha[11]}</td>
+      <td>${linha[15]}</td>
+    `;
+
+    tbody.appendChild(tr);
+
+  });
+
+}
+
+function listarPacientes(){
+
+  google.script.run
+    .withSuccessHandler(preencherTabela)
+    .withFailureHandler(function(e){
+      alert(e.message);
+    })
+    .listarPacientes();
+
+}
+
+function salvarPaciente() {
+
+  const dados = {
+
+    nome: document.getElementById("nome").value.trim(),
+    nascimento: document.getElementById("nascimento").value,
+    sexo: document.getElementById("sexo").value,
+    genero: document.getElementById("genero").value,
+    etnia: document.getElementById("etnia").value,
+    cpf: document.getElementById("cpf").value.trim(),
+    cns: document.getElementById("cns").value.trim(),
+    mae: document.getElementById("mae").value.trim(),
+    responsavel: document.getElementById("responsavel").value.trim(),
+    telefone: document.getElementById("telefone").value.trim(),
+    whatsapp: document.getElementById("whatsapp").value.trim(),
+    municipio: document.getElementById("municipio").value,
+    cid: document.getElementById("cid").value.trim(),
+    deficiencia: document.getElementById("deficiencia").value,
+    especialidade: document.getElementById("especialidade").value,
+    ingresso: document.getElementById("ingresso").value,
+    status: document.getElementById("status").value,
+    observacoes: document.getElementById("observacoes").value.trim()
+
+  };
+
+  google.script.run
+    .withSuccessHandler(function(resposta){
+
+      alert(resposta.mensagem);
+
+      if(resposta.sucesso){
+
+        document.getElementById("codigo").value = resposta.codigo;
+
+        document.getElementById("nome").value = "";
+        document.getElementById("nascimento").value = "";
+        document.getElementById("idade").value = "";
+        document.getElementById("sexo").value = "";
+        document.getElementById("genero").value = "";
+        document.getElementById("etnia").value = "";
+        document.getElementById("cpf").value = "";
+        document.getElementById("cns").value = "";
+        document.getElementById("mae").value = "";
+        document.getElementById("responsavel").value = "";
+        document.getElementById("telefone").value = "";
+        document.getElementById("whatsapp").value = "";
+        document.getElementById("municipio").value = "";
+        document.getElementById("cid").value = "";
+        document.getElementById("deficiencia").value = "";
+        document.getElementById("especialidade").value = "";
+        document.getElementById("ingresso").value = "";
+        document.getElementById("status").value = "";
+        document.getElementById("observacoes").value = "";
+
+      }
+
+    })
+    .withFailureHandler(function(erro){
+      alert("Erro: " + erro.message);
+    })
+    .salvarPaciente(dados);
+
+}
+
+function editarPaciente(){
+
+    const codigo = document.getElementById("codigo").value;
+
+    if(codigo==""){
+        alert("Pesquise um paciente primeiro.");
+        return;
+    }
+
+    const dados = {
+
+        nome: document.getElementById("nome").value,
+        nascimento: document.getElementById("nascimento").value,
+        sexo: document.getElementById("sexo").value,
+        genero: document.getElementById("genero").value,
+        etnia: document.getElementById("etnia").value,
+        cpf: document.getElementById("cpf").value,
+        cns: document.getElementById("cns").value,
+        mae: document.getElementById("mae").value,
+        responsavel: document.getElementById("responsavel").value,
+        telefone: document.getElementById("telefone").value,
+        whatsapp: document.getElementById("whatsapp").value,
+        municipio: document.getElementById("municipio").value,
+        cid: document.getElementById("cid").value,
+        deficiencia: document.getElementById("deficiencia").value,
+        especialidade: document.getElementById("especialidade").value,
+        ingresso: document.getElementById("ingresso").value,
+        status: document.getElementById("status").value,
+        observacoes: document.getElementById("observacoes").value
+
+    };
+
+    google.script.run
+    .withSuccessHandler(function(r){
+
+        alert(r.mensagem);
+
+    })
+    .withFailureHandler(function(e){
+
+        alert(e.message);
+
+    })
+    .atualizarPaciente(codigo,dados);
+
+}
+
+function abrirPTS(){
+
+  google.script.run
+    .withSuccessHandler(carregarTelaPTS)
+    .withFailureHandler(function(e){
+      alert(e.message);
+      console.log(e);
+    })
+    .abrirTelaPTS();
+
+}
+
+function carregarTelaPTS(html){
+
+    const conteudo = document.getElementById("conteudo");
+
+    conteudo.innerHTML = html;
+
+    executarScripts(conteudo);
+
+}
+
+function executarScripts(elemento){
+
+    const scripts = elemento.querySelectorAll("script");
+
+    scripts.forEach(function(script){
+
+        const novo = document.createElement("script");
+
+        if(script.src){
+            novo.src = script.src;
+        }else{
+            novo.textContent = script.textContent;
+        }
+
+        document.body.appendChild(novo);
+
+        script.remove();
+
+    });
+
+}
+
+function abrirModulo(modulo){
+
+  switch(modulo){
+
+    case "dashboard":
+      abrirDashboard();
+      break;
+
+    case "paciente":
+      novoPaciente();
+      break;
+
+    case "momento1":
+      abrirPTS();
+      break;
+
+    case "momento2":
+      alert("Momento 2 em desenvolvimento.");
+      break;
+
+    case "momento3":
+      alert("Momento 3 em desenvolvimento.");
+      break;
+
+    case "momento4":
+      alert("Momento 4 em desenvolvimento.");
+      break;
+
+    case "equipe":
+      alert("Equipe em desenvolvimento.");
+      break;
+
+    case "objetivos":
+      alert("Objetivos em desenvolvimento.");
+      break;
+
+    case "plano":
+      alert("Plano Terapêutico em desenvolvimento.");
+      break;
+
+    case "monitoramento":
+      alert("Monitoramento em desenvolvimento.");
+      break;
+
+    case "pdf":
+      alert("PDF em desenvolvimento.");
+      break;
+
+  }
+
+}
+
+
+</script>

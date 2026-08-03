@@ -1,0 +1,41 @@
+//=====================================
+// CONFIGURAÇÕES DO SISTEMA
+//=====================================
+
+const ID_PLANILHA = "1Azmx0ucz65mZigMHOA7LbnEJUC6VodSCrHkyWBcKI7M"
+// Abas
+
+const ABA_USUARIOS = "USUARIOS";
+const ABA_PACIENTES = "PACIENTES";
+const ABA_PTS = "PTS";
+const ABA_REAVALIACOES = "REAVALIACOES";
+const ABA_ACOES_EQUIPE = "ACOES_EQUIPE";
+const ABA_ACOES_FAMILIA = "ACOES_FAMILIA";
+const ABA_LOG = "LOG";
+
+// Cabeçalhos da aba PACIENTES
+
+const COLUNAS_PACIENTES = [
+
+"CODIGO",
+"NOME",
+"NASCIMENTO",
+"IDADE",
+"SEXO",
+"GENERO",
+"ETNIA",
+"CPF",
+"CNS",
+"MAE",
+"RESPONSAVEL",
+"TELEFONE",
+"WHATSAPP",
+"MUNICIPIO",
+"CID",
+"DEFICIENCIA",
+"ESPECIALIDADE",
+"INGRESSO",
+"STATUS",
+"OBSERVACOES"
+
+];

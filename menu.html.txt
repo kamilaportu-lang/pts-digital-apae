@@ -1,0 +1,42 @@
+<div class="menu">
+
+    <div class="logo">
+
+        <div class="icone">
+            🏥
+        </div>
+
+        <div>
+            <div class="tituloSistema">
+                PTS Digital APAE
+            </div>
+
+            <div class="subtitulo">
+                Projeto Terapêutico Singular
+            </div>
+        </div>
+
+    </div>
+
+    <button onclick="abrirDashboard()">
+        Dashboard
+    </button>
+
+    <button onclick="novoPaciente()">
+        Novo Paciente
+    </button>
+
+    <button onclick="abrirPTS()">
+      🩺 Projeto Terapêutico Singular
+
+    </button>
+
+    <button onclick="novaReavaliacao()">
+        Reavaliação
+    </button>
+
+    <button onclick="relatorios()">
+        Relatórios
+    </button>
+
+</div>

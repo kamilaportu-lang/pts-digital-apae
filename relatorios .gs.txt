@@ -1,0 +1,50 @@
+function totalPacientes(){
+
+const aba=abaPacientes();
+
+return Math.max(0,aba.getLastRow()-1);
+
+}
+
+function totalPTS(){
+
+const aba=abrirPlanilha().getSheetByName(ABA_PTS);
+
+return Math.max(0,aba.getLastRow()-1);
+
+}
+
+function totalReavaliacoes(){
+
+const aba=abrirPlanilha().getSheetByName(ABA_REAVALIACOES);
+
+return Math.max(0,aba.getLastRow()-1);
+
+}
+
+function dashboard(){
+
+return{
+
+pacientes:totalPacientes(),
+
+pts:totalPTS(),
+
+reavaliacoes:totalReavaliacoes()
+
+};
+
+}
+function dashboard(){
+
+return{
+
+pacientes:totalPacientes(),
+
+pts:totalPTS(),
+
+reavaliacoes:totalReavaliacoes()
+
+};
+
+}

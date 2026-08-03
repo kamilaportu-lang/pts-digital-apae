@@ -1,0 +1,53 @@
+<div class="cardMomento">
+
+    <div class="tituloMomento">
+        <h2>🩺 Momento 1</h2>
+        <span>Conhecendo o itinerário até a chegada ao CER</span>
+    </div>
+
+    <hr>
+
+    <div class="grupoCampo">
+        <label>Conte sua história (ou a história do usuário) antes de chegar ao CER</label>
+        <textarea id="historiaCER" rows="8"
+        placeholder="Descreva os acontecimentos prévios da vida, serviços por onde passou, tratamentos realizados, diagnósticos e outras informações importantes."></textarea>
+    </div>
+
+    <div class="grupoCampo">
+        <label>Medicações</label>
+        <textarea id="medicacoes" rows="4"></textarea>
+    </div>
+
+    <div class="grupoCampo">
+        <label>Alimentação</label>
+        <textarea id="alimentacao" rows="4"></textarea>
+    </div>
+
+    <div class="grupoCampo">
+        <label>Sono</label>
+        <textarea id="sono" rows="4"></textarea>
+    </div>
+
+    <div class="grupoCampo">
+        <label>Como chegou ao CER?</label>
+        <textarea id="chegadaCER" rows="5"></textarea>
+    </div>
+
+    <div class="grupoCampo">
+        <label>Principal cuidador / Rede de apoio / Atividades de lazer</label>
+        <textarea id="redeApoio" rows="5"></textarea>
+    </div>
+
+    <div class="botoesPTS">
+
+        <button class="btnSalvar" onclick="salvarMomento1()">
+            💾 Salvar
+        </button>
+
+        <button class="btnProximo" onclick="abrirModulo('momento2')">
+            Próximo ➜
+        </button>
+
+    </div>
+
+</div>

@@ -1,0 +1,709 @@
+<style>
+
+/* ==========================================================
+   PTS DIGITAL APAE
+   CSS v2.0
+   Parte 1 - Estrutura Base
+========================================================== */
+
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:#f4f7fb;
+    color:#333;
+}
+
+
+/* ==========================================================
+   VARIÁVEIS
+========================================================== */
+
+:root{
+
+    --azul:#1565C0;
+    --azulEscuro:#0D47A1;
+    --azulClaro:#E3F2FD;
+
+    --verde:#2E7D32;
+    --amarelo:#F9A825;
+    --vermelho:#C62828;
+
+    --cinza:#F5F7FA;
+    --cinza2:#ECEFF1;
+    --cinza3:#B0BEC5;
+
+    --texto:#263238;
+
+    --branco:#FFFFFF;
+
+    --sombra:0 3px 10px rgba(0,0,0,.10);
+
+    --radius:12px;
+
+}
+
+
+/* ==========================================================
+   BODY
+========================================================== */
+
+body{
+
+    display:flex;
+    height:100vh;
+    overflow:hidden;
+
+}
+
+
+/* ==========================================================
+   SIDEBAR
+========================================================== */
+
+.sidebar{
+
+    width:220px;
+    min-width:220px;
+
+    height:100vh;
+
+    background:linear-gradient(180deg,#1565C0,#0D47A1);
+
+    display:flex;
+    flex-direction:column;
+
+    color:white;
+
+}
+
+
+.logo{
+
+    padding:20px 15px 10px 15px;
+
+    text-align:center;
+
+}
+
+.logo h2{
+
+    font-size:26px;
+    margin-bottom:5px;
+
+}
+
+.logo span{
+
+    font-size:14px;
+    opacity:.9;
+
+}
+
+
+/* ==========================================================
+   MENU
+========================================================== */
+
+.menu{
+
+    flex:1;
+
+   padding-top:5px;
+
+}
+
+
+.menu a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:15px 22px;
+
+    transition:.25s;
+
+    font-size:15px;
+
+}
+
+
+.menu a:hover{
+
+    background:rgba(255,255,255,.12);
+
+    padding-left:28px;
+
+}
+
+
+.menu a.ativo{
+
+    background:white;
+
+    color:var(--azul);
+
+    font-weight:bold;
+
+    border-left:5px solid #90CAF9;
+
+}
+
+
+/* ==========================================================
+   RODAPÉ MENU
+========================================================== */
+
+.sidebar-footer{
+
+    padding:18px;
+
+    text-align:center;
+
+    font-size:12px;
+
+    opacity:.7;
+
+    border-top:1px solid rgba(255,255,255,.15);
+
+}
+
+
+/* ==========================================================
+   ÁREA PRINCIPAL
+========================================================== */
+
+.main{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    background:#f4f7fb;
+
+}
+
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.header{
+
+    background:white;
+
+    padding:25px 35px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+.header h1{
+
+    font-size:24px;
+
+    color:var(--azul);
+
+}
+
+
+.usuario{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.avatar{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:var(--azul);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
+
+}
+
+
+/* ==========================================================
+   CONTEÚDO
+========================================================== */
+
+.conteudo{
+
+    flex:1;
+
+    padding:25px;
+
+    overflow:auto;
+
+}
+
+
+/* ==========================================================
+   TÍTULOS
+========================================================== */
+
+h2{
+
+    margin-bottom:20px;
+
+    color:var(--texto);
+
+}
+
+h3{
+
+    margin-bottom:15px;
+
+}
+
+
+/* ==========================================================
+   GRID
+========================================================== */
+
+.grid{
+
+    display:grid;
+
+    gap:20px;
+
+}
+
+.grid-2{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.grid-3{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+.grid-4{
+
+    grid-template-columns:repeat(4,1fr);
+
+}
+
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+.card{
+
+    background:white;
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--sombra);
+
+    padding:20px;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVO INICIAL
+========================================================== */
+
+@media(max-width:900px){
+
+.sidebar{
+
+    width:80px;
+
+}
+
+.logo h2,
+.logo p{
+
+    display:none;
+
+}
+
+.menu a{
+
+    justify-content:center;
+
+    padding:18px;
+
+}
+
+.menu a span{
+
+    display:none;
+
+}
+
+.header{
+
+    padding:0 15px;
+
+}
+
+}
+
+.layout{
+    display:flex;
+    width:100%;
+    height:100vh;
+}
+
+#conteudo{
+
+    flex:1;
+
+    padding:30px;
+
+    overflow:auto;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+.sidebar button{
+
+    width:100%;
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    text-align:left;
+
+    padding:16px 22px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    font-size:15px;
+
+}
+
+.sidebar button:hover{
+
+    background:rgba(255,255,255,.15);
+
+    padding-left:28px;
+
+}
+
+.sidebar{
+
+    position:relative;
+
+    z-index:9999;
+
+}
+/*=========================================================
+CARD DO PACIENTE
+=========================================================*/
+
+.cardPaciente{
+
+    background:#fff;
+
+    border-radius:12px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+    padding:22px;
+
+    margin:20px;
+
+}
+
+.cardTopo{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    border-bottom:1px solid #ECEFF1;
+
+    padding-bottom:15px;
+
+    margin-bottom:18px;
+
+}
+
+.cardTopo h2{
+
+    color:#1565C0;
+
+    font-size:28px;
+
+    margin:0;
+
+}
+
+.statusPaciente{
+
+    background:#FFF8E1;
+
+    color:#8D6E00;
+
+    padding:8px 16px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+.gridPaciente{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+.infoPaciente{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.infoPaciente label{
+
+    color:#607D8B;
+
+    font-size:13px;
+
+    margin-bottom:4px;
+
+}
+
+.infoPaciente span{
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+.progressoPTS{
+
+    margin-top:25px;
+
+}
+
+.barraProgresso{
+
+    width:100%;
+
+    height:12px;
+
+    background:#ECEFF1;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.barraInterna{
+
+    width:0%;
+
+    height:100%;
+
+    background:#1565C0;
+
+    transition:.4s;
+
+}
+.cardMomento{
+
+    width:100%;
+    max-width:1100px;
+
+    margin:20px auto;
+
+    background:#FFF;
+
+    border-radius:12px;
+
+    padding:30px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.10);
+
+    box-sizing:border-box;
+
+}
+
+.tituloMomento{
+
+    margin-bottom:25px;
+
+}
+
+.tituloMomento h2{
+
+    color:#0B5FA5;
+
+    margin:0;
+
+}
+
+.tituloMomento span{
+
+    color:#666;
+
+    font-size:15px;
+
+}
+.grupoCampo{
+    margin-bottom:20px;
+}
+
+.grupoCampo label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.grupoCampo textarea{
+
+    width:100%;
+    border:1px solid #CCC;
+    border-radius:8px;
+    padding:10px;
+    resize:vertical;
+    font-size:15px;
+
+}
+
+.botoesPTS{
+
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:30px;
+
+}
+
+.btnSalvar{
+
+    background:#1565C0;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.btnSalvar:hover{
+
+    background:#0D47A1;
+
+}
+
+.btnProximo{
+
+    background:#2E7D32;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.btnProximo:hover{
+
+    background:#1B5E20;
+
+}
+
+.grupoCampo textarea:focus{
+
+    outline:none;
+
+    border-color:#1565C0;
+
+    box-shadow:0 0 5px rgba(21,101,192,.25);
+
+}
+</style>
